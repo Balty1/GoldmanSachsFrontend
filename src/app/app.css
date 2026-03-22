@@ -1,0 +1,158 @@
+/* Global Styles */
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: #f5f8fc;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2.5rem;
+}
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+header h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 0.75rem;
+}
+
+header p {
+  font-size: 1.3rem;
+  color: #7f8c8d;
+}
+
+/* Form Card */
+.card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.form-card {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 1.8rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #7f8c8d;
+  margin-bottom: 0.6rem;
+}
+
+.form-group input,
+.form-group select {
+  padding: 0.9rem 1.2rem;
+  font-size: 1.1rem;
+  border: 1px solid #dce4ec;
+  border-radius: 6px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 6px rgba(52, 152, 219, 0.5);
+}
+
+.form-card button {
+  grid-column: 1 / -1;
+  background-color: #3498db;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.9rem 1.8rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+.form-card button:hover {
+  background-color: #2980b9;
+  box-shadow: 0 4px 8px rgba(52, 152, 219, 0.4);
+}
+
+.form-card button:disabled {
+  background-color: #bdc3c7;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Result Card */
+.result-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 2.5rem;
+  align-items: center;
+}
+
+.result-card h2 {
+  grid-column: 1 / -1;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 1.2rem;
+}
+
+.future-value {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #2ecc71;
+  margin: 0;
+}
+
+.result-details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 1.2rem;
+}
+
+.result-details div {
+  display: flex;
+  flex-direction: column;
+}
+
+.result-details label {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #7f8c8d;
+}
+
+.result-details span {
+  font-size: 1.1rem;
+  color: #2c3e50;
+}
+
+/* Error and Loading */
+.error-message,
+.loading-spinner {
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #e74c3c;
+  margin-top: 1.2rem;
+}
+
+.loading-spinner {
+  color: #3498db;
+}

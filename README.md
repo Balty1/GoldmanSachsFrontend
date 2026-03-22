@@ -1,59 +1,117 @@
-# GoldmanSachsELSFrontend
+# Mutual Fund Future Value Calculator
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.3.
+A full-stack web app that estimates the future value of a mutual fund investment using real financial data.
 
-## Development server
+## 🚀 Overview
 
-To start a local development server, run:
+This project consists of:
 
+- **Frontend:** Angular app (user interface)
+- **Backend #1:** Provides list of mutual funds
+- **Backend #2:** Calculates future value using CAPM + compounding
+
+## 🧠 How it works
+
+1. User selects a mutual fund
+2. Inputs:
+  - Initial investment
+  - Investment horizon (years)
+3. App calls backend API
+4. Backend:
+  - Pulls market data
+  - Computes expected return using CAPM:
+    ```
+    r = riskFreeRate + beta * (expectedReturn - riskFreeRate)
+    ```
+  - Calculates future value:
+    ```
+    FV = P * e^(r * t)
+    ```
+5. Returns predicted value + breakdown
+
+---
+
+## 🖥️ Tech Stack
+
+- Angular (Frontend)
+- Spring Boot (Backend APIs)
+- REST APIs
+- TypeScript
+
+---
+
+## 📡 API Endpoints
+
+### Get Mutual Funds
+
+GET /api/mutual-funds
+
+### Calculate Future Value
+
+GET /api/future-value?ticker=VFIAX&principal=1000&years=10
+
+---
+
+## ⚙️ Running the Project
+
+### Frontend
+
+Runs on:
+
+http://localhost:4200
+
+---
+
+### Backend APIs
+
+#### 1. Mutual Funds API (Fetch Funds)
+Provides the list of available mutual funds.
+
+GET http://localhost:8080/api/mutualfunds
+
+---
+#### 2. Future Value API (Calculator Engine)
+Calculates the predicted future value of an investment.
+
+GET https://localhost:8081/api/future-value
+
+---
+
+### Current Status
+
+- Mutual fund list API is fully integrated into the frontend
+- Future value calculation API is working independently but is still **not fully integrated into the frontend yet**
+
+---
+
+- Frontend runs on port **4200**
+- Backend APIs run on **localhost (Spring Boot default: 8080)**
+- Both backend services must be running for full functionality
+
+
+### 1. Start Backend(s)
+Run Spring Boot apps in IntelliJ
+
+---
+
+### 2. Start Frontend
 ```bash
+npm install
 ng serve
 ```
+### Open:
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+http://localhost:4200
 
-## Code scaffolding
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+---
 
-```bash
-ng generate component component-name
-```
+### ⚠️ Known Issues
+	•	Initial mutual fund fetch may be delayed (under investigation)
+	•	Requires both backend services running
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
-```
+### Author
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+*Balty Urrutia*
