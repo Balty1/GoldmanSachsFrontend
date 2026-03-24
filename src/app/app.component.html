@@ -1,0 +1,66 @@
+<div class="container">
+  <header>
+    <h1>Mutual Fund Future Value Calculator</h1>
+    <p>Estimate the future value of your investment</p>
+  </header>
+
+  <div class="card form-card">
+    <div class="form-group">
+      <label for="mutual-fund">Mutual Fund</label>
+      <select id="mutual-fund" [(ngModel)]="selectedFund">
+        <option *ngFor="let fund of mutualFunds" [ngValue]="fund">{{ fund.name }}</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="principal">Initial Investment</label>
+      <input type="number" id="principal" [(ngModel)]="principal" required>
+    </div>
+
+    <div class="form-group">
+      <label for="years">Investment Horizon (years)</label>
+      <input type="number" id="years" [(ngModel)]="years" required>
+    </div>
+
+    <button (click)="calculateFutureValue()" [disabled]="isLoading">Calculate</button>
+  </div>
+
+  <div class="card result-card" *ngIf="investmentResult">
+    <h2>Predicted Future Value</h2>
+    <p class="future-value">{{ investmentResult?.futureValue | currency }}</p>
+
+    <div class="result-details">
+      <div>
+        <label>Ticker:</label>
+        <span>{{ investmentResult?.ticker }}</span>
+      </div>
+      <div>
+        <label>Initial Investment:</label>
+        <span>{{ investmentResult?.principal | currency }}</span>
+      </div>
+      <div>
+        <label>Investment Horizon:</label>
+        <span>{{ investmentResult?.timeYears }} years</span>
+      </div>
+      <div>
+        <label>Risk-Free Rate:</label>
+        <span>{{ investmentResult?.riskFreeRate | percent }}</span>
+      </div>
+      <div>
+        <label>Beta:</label>
+        <span>{{ investmentResult?.beta }}</span>
+      </div>
+      <div>
+        <label>Expected Return:</label>
+        <span>{{ investmentResult?.expectedReturn | percent }}</span>
+      </div>
+      <div>
+        <label>CAPM Rate:</label>
+        <span>{{ investmentResult?.calculatedRate | percent }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="error-message" *ngIf="errorMessage">{{ errorMessage }}</div>
+  <div class="loading-spinner" *ngIf="isLoading">Loading...</div>
+</div>

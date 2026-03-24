@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+//import { Component, OnInit, NgZone } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MutualFund } from './models/mutual-fund.model';
@@ -21,7 +22,8 @@ export class AppComponent implements OnInit {
   isLoading: boolean = false;
   errorMessage: string = '';
 
-  constructor(private apiService: ApiService) {}
+  //constructor(private apiService: ApiService, private ngZone: NgZone) {}
+  constructor(private apiService: ApiService, private cdr: ChangeDetectorRef,) {}
 
   ngOnInit() {
     this.fetchMutualFunds();
@@ -68,17 +70,61 @@ export class AppComponent implements OnInit {
     }
 
     this.isLoading = true;
+    this.errorMessage = '';
+    this.investmentResult = null;
+
     this.apiService
       .calculateFutureValue(this.selectedFund.ticker, this.principal, this.years)
       .subscribe({
         next: (result) => {
+          console.log('SUCCESS result:', result);
           this.investmentResult = result;
+          this.errorMessage = '';
+          this.isLoading = false;
+          this.cdr.detectChanges();
+        },
+        error: (error) => {
+          console.error('ERROR from calculateFutureValue:', error);
+          this.errorMessage = 'Failed to calculate future value.';
+          this.isLoading = false;
+          this.cdr.detectChanges();
+        },
+      });
+    /*
+    this.apiService
+      .calculateFutureValue(this.selectedFund.ticker, this.principal, this.years)
+      .subscribe({
+        next: (result) => {
+          this.ngZone.run(() => {
+            console.log('SUCCESS result:', result);
+            this.investmentResult = result;
+            this.errorMessage = '';
+            this.isLoading = false;
+          });
+        },
+        error: (error) => {
+          this.ngZone.run(() => {
+            console.error('ERROR from calculateFutureValue:', error);
+            this.errorMessage = 'Failed to calculate future value.';
+            this.isLoading = false;
+          });
+        },
+      });*/
+    /*
+    this.apiService
+      .calculateFutureValue(this.selectedFund.ticker, this.principal, this.years)
+      .subscribe({
+        next: (result) => {
+          console.log('SUCCESS result:', result);
+          this.investmentResult = result;
+          this.errorMessage = '';
           this.isLoading = false;
         },
-        error: () => {
+        error: (error) => {
+          console.error('ERROR from calculateFutureValue:', error);
           this.errorMessage = 'Failed to calculate future value.';
           this.isLoading = false;
         },
-      });
+      });*/
   }
 }

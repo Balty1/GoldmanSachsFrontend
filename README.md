@@ -115,3 +115,5 @@ http://localhost:4200
 ### Author
 
 *Balty Urrutia*
+
+*March 22nd, 2026*
